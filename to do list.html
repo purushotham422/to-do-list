@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> TO DO LIST</title>
+        <style>
+            input{
+                border-color:brown;
+            }
+            button{
+                background-color:aqua;
+                color:red;
+                margin:10px;
+            }
+            p{
+                background-color:cadetblue;
+                color:blue;
+                width:50%;
+            }
+            ul{
+
+            }
+        </style>
+    </head>
+    <body>
+        <h1>TO DO LIST</h1>
+     <input type="text" id="display" placeholder="enter the task">
+     <button id="button"> submit</button>
+     <ul id="result"></ul> 
+     <script>
+      const text=document.getElementById("display").value;
+       const button=document.getElementById("button");
+        const result=document.getElementById("result");
+     button.addEventListener("click",()=>
+     {
+     const tasktext=display.value;
+     if(tasktext==""){
+        alert("please enter any value");
+        return;
+     }
+     const listitem=document.createElement("list");
+    const taskspan=document.createElement("span");
+    taskspan.textContent=tasktext;
+    const deletebutton=document.createElement("button");
+    deletebutton.textContent="delete"
+    deletebutton.style.color="orange";
+    deletebutton.addEventListener("click",()=>{
+        result.removeChild(listitem);
+    });
+    listitem.appendChild(taskspan);
+    listitem.appendChild(deletebutton);
+    result.appendChild(listitem); 
+    display.value="\n";   
+    });
+     </script>
+    </body>
+</html>
